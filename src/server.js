@@ -47,8 +47,12 @@ app.use(helmet({
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
       frameAncestors: ["'none'"],
+      upgradeInsecureRequests: config.isProduction ? [] : null,
     },
   },
+  strictTransportSecurity: config.isProduction ? undefined : false,
+  crossOriginOpenerPolicy: config.isProduction ? undefined : false,
+  originAgentCluster: config.isProduction ? undefined : false,
   frameguard: { action: 'deny' },
 }));
 

@@ -154,10 +154,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // --------------------------------------------------
-  // 2. Setup Logout Handlers
+  // 2. Setup In-App Logout Modal Handlers
   // --------------------------------------------------
-  async function handleLogout(e) {
-    e.preventDefault();
+  const logoutModal = document.getElementById('logoutModal');
+  const logoutModalBackdrop = document.getElementById('logoutModalBackdrop');
+  const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+  const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+  const logoutBtnBottom = document.getElementById('logoutBtnBottom');
+  const bookNavBtn = document.querySelector('.bottom-nav a[href="/bookings.html"]');
+
+  function openLogoutModal(e) {
+    if (e) e.preventDefault();
+    if (logoutModal) logoutModal.classList.add('active');
+    if (logoutBtnBottom) {
+      if (bookNavBtn) bookNavBtn.classList.remove('active');
+      logoutBtnBottom.classList.add('active');
+    }
+  }
+
+  function closeLogoutModal() {
+    if (logoutModal) logoutModal.classList.remove('active');
+    if (logoutBtnBottom) {
+      logoutBtnBottom.classList.remove('active');
+      if (bookNavBtn) bookNavBtn.classList.add('active');
+    }
+  }
+
+  async function executeLogout() {
+    if (confirmLogoutBtn) {
+      confirmLogoutBtn.disabled = true;
+      confirmLogoutBtn.textContent = 'Logging out...';
+    }
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } finally {
@@ -165,8 +192,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  document.getElementById('logoutBtnTop')?.addEventListener('click', handleLogout);
-  document.getElementById('logoutBtnBottom')?.addEventListener('click', handleLogout);
+  document.getElementById('logoutBtnTop')?.addEventListener('click', openLogoutModal);
+  document.getElementById('logoutBtnBottom')?.addEventListener('click', openLogoutModal);
+  cancelLogoutBtn?.addEventListener('click', closeLogoutModal);
+  logoutModalBackdrop?.addEventListener('click', closeLogoutModal);
+  confirmLogoutBtn?.addEventListener('click', executeLogout);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && logoutModal && logoutModal.classList.contains('active')) {
+      closeLogoutModal();
+    }
+  });
 
   // --------------------------------------------------
   // 3. Hold Countdown Timer Logic

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" class="page-auth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -10,6 +11,7 @@
   <link rel="apple-touch-icon" href="/favicon.jpg">
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body class="page-auth">
   <!-- Header -->
   <header class="site-header">
@@ -41,16 +43,17 @@
         <form id="loginForm" novalidate>
           <div class="form-group">
             <label for="collegeId">College Email or ID</label>
-            <input type="text" id="collegeId" name="identifier"
-                   placeholder="e.g. yourname@rbunagpur.in or RBU2024001" autocomplete="username" required>
+            <input type="text" id="collegeId" name="identifier" placeholder="e.g. yourname@rbunagpur.in"
+              autocomplete="username" required>
           </div>
 
           <div class="form-group">
             <label for="password">Password</label>
             <div class="input-wrapper">
-              <input type="password" id="password" name="password"
-                     placeholder="Your password" autocomplete="current-password" required>
-              <button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Show password">Show</button>
+              <input type="password" id="password" name="password" placeholder="Your password"
+                autocomplete="current-password" required>
+              <button type="button" class="toggle-password" id="togglePasswordBtn"
+                aria-label="Show password">Show</button>
             </div>
           </div>
 
@@ -66,5 +69,5 @@
 
   <script src="/js/auth.js"></script>
 </body>
-</html>
 
+</html>

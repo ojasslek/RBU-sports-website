@@ -75,7 +75,7 @@
   --radius-sm:     3px;
   --radius-md:     6px;
   --border:        1px solid var(--color-border);
-  --header-height: 60px;
+  --header-height: 135px;
   --bottom-nav-h:  56px;
 }
 
@@ -135,9 +135,9 @@ html, body {
 }
 
 .header-logo-banner {
-  height: 44px;
+  height: 95px;
   width: auto;
-  max-width: 140px;
+  max-width: 290px;
   object-fit: contain;
   display: block;
 }
@@ -145,13 +145,14 @@ html, body {
 .header-title-group {
   display: flex;
   flex-direction: column;
-  border-left: 1.5px solid var(--color-border);
-  padding-left: var(--space-sm);
+  border-left: 2.5px solid var(--color-border);
+  padding-left: var(--space-md);
+  gap: 3px;
 }
 
 .header-sports-title {
   font-family: 'Philosopher', Georgia, 'Times New Roman', serif;
-  font-size: 1.25rem;
+  font-size: 2.15rem;
   font-weight: 700;
   color: var(--color-accent);
   line-height: 1.1;
@@ -159,7 +160,7 @@ html, body {
 }
 
 .header-subtitle {
-  font-size: var(--font-size-xs);
+  font-size: 1.15rem;
   color: var(--color-text-light);
   line-height: 1.1;
   display: block;
@@ -235,6 +236,29 @@ html, body {
 .bottom-nav .nav-icon {
   font-size: 18px;
   line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-nav .nav-icon svg {
+  display: block;
+}
+
+.bottom-nav a .logout-icon-filled {
+  display: none;
+}
+
+.bottom-nav a .logout-icon-outline {
+  display: block;
+}
+
+.bottom-nav a.active .logout-icon-filled {
+  display: block;
+}
+
+.bottom-nav a.active .logout-icon-outline {
+  display: none;
 }
 
 body.has-bottom-nav {
@@ -355,7 +379,7 @@ body.page-auth .auth-link {
   margin-top: var(--space-sm);
 }
 
-@media (max-height: 520px) {
+@media (max-height: 620px) {
   html.page-auth,
   body.page-auth {
     overflow-y: auto;
@@ -897,4 +921,119 @@ body.page-auth .auth-link {
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
+
+/* --------------------------------------------------
+ * In-App Confirmation Modal Dialog
+ * -------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 12, 10, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  background: var(--color-surface, #FFFFFF);
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+  padding: 26px 22px 22px;
+  box-shadow: 0 20px 35px -5px rgba(0, 0, 0, 0.22), 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(123, 45, 38, 0.15);
+  text-align: center;
+  transform: scale(0.92) translateY(8px);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.active .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.modal-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #F8EBE9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-sm) auto;
+  color: var(--color-accent);
+}
+
+.modal-title {
+  font-family: 'Philosopher', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.modal-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  line-height: 1.5;
+  margin: 0 0 var(--space-lg) 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.modal-actions .btn {
+  flex: 1;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-md);
+  font-family: 'Philosopher', var(--font-main);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-btn-cancel {
+  background-color: var(--color-bg);
+  border: 1px solid #D8C7B0;
+  color: #4A3B32;
+}
+
+.modal-btn-cancel:hover {
+  background-color: #E8DCCB;
+}
+
+.modal-btn-confirm {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  border: none;
+}
+
+.modal-btn-confirm:hover {
+  background-color: var(--color-accent-hover);
+}
+
 

@@ -1,15 +1,3 @@
-// src/realtime/socket.js
-// --------------------------------------------------
-// Real-time Event Broadcaster using Socket.io.
-//
-// SECURITY & PRIVACY:
-// 1. Connection Authentication: Handshake verifies the httpOnly JWT cookie.
-//    Unauthenticated sockets are rejected.
-// 2. Strict CORS / Origin control via config.allowedOrigins.
-// 3. Privacy Guarantee: Broadcast payloads contain ONLY:
-//    { slot_id, booking_date, status }
-//    NEVER student IDs, names, or emails.
-// --------------------------------------------------
 
 const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');

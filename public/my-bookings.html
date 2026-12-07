@@ -66,18 +66,91 @@
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Mobile navigation">
     <a href="/bookings.html">
-      <span class="nav-icon">&#9917;</span>
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16">
+          <line x1="96" y1="224" x2="160" y2="224"/>
+          <line x1="128" y1="184" x2="128" y2="224"/>
+          <path d="M58,128H48A32,32,0,0,1,16,96V80a8,8,0,0,1,8-8H56"/>
+          <path d="M198,128h10a32,32,0,0,0,32-32V80a8,8,0,0,0-8-8H200"/>
+          <path d="M56,48H200v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112Z"/>
+        </svg>
+      </span>
       <span>Book</span>
     </a>
     <a href="/my-bookings.html" class="active">
-      <span class="nav-icon">&#128197;</span>
+      <span class="nav-icon">
+        <!-- CalendarSearch Filled (active state) -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7B2D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-calendar-search">
+          <path d="M21 10.69V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.25" fill="#7B2D26"/>
+          <path d="M16 2v3" stroke="#7B2D26"/>
+          <path d="M8 2v3" stroke="#7B2D26"/>
+          <line x1="3" y1="9" x2="21" y2="9" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="18" cy="17" r="3" fill="#FFFFFF" stroke="#7B2D26" stroke-width="2"/>
+          <path d="m22 21-1.875-1.875" stroke="#7B2D26" stroke-width="2.5"/>
+        </svg>
+      </span>
       <span>My Bookings</span>
     </a>
     <a href="#" id="logoutBtnBottom">
-      <span class="nav-icon">&#128682;</span>
+      <span class="nav-icon" id="logoutNavIcon">
+        <!-- Outline by default -->
+        <svg class="logout-icon-outline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7B2D26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 8v-2a2 2 0 0 1 2 -2h7a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-2"/>
+          <path d="M15 12h-12l3 -3"/>
+          <path d="M6 15l-3 -3"/>
+        </svg>
+        <!-- Filled on click / active -->
+        <svg class="logout-icon-filled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none">
+          <path d="M10 8V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-2Z" fill="#7B2D26" stroke="#7B2D26" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="15" y1="12" x2="10" y2="12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="10" y1="12" x2="3" y2="12" stroke="#7B2D26" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="3,12 7,8.5 7,15.5" fill="#7B2D26"/>
+        </svg>
+      </span>
       <span>Log out</span>
     </a>
   </nav>
+
+  <!-- Logout Confirmation Modal Dialog -->
+  <div id="logoutModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+    <div class="modal-backdrop" id="logoutModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
+          <path d="M10 8V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-2Z" fill="#7B2D26" stroke="#7B2D26" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="15" y1="12" x2="10" y2="12" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="10" y1="12" x2="3" y2="12" stroke="#7B2D26" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="3,12 7,8.5 7,15.5" fill="#7B2D26"/>
+        </svg>
+      </div>
+      <h2 id="logoutModalTitle" class="modal-title">Log Out?</h2>
+      <p class="modal-desc">Are you sure you want to log out of your RBU Sports account?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn modal-btn-cancel" id="cancelLogoutBtn">Cancel</button>
+        <button type="button" class="btn btn-primary modal-btn-confirm" id="confirmLogoutBtn">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Booking Confirmation Modal Dialog -->
+  <div id="cancelBookingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cancelBookingModalTitle">
+    <div class="modal-backdrop" id="cancelBookingBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      </div>
+      <h2 id="cancelBookingModalTitle" class="modal-title">Cancel Booking?</h2>
+      <p class="modal-desc" id="cancelBookingModalDesc">Are you sure you want to cancel this reservation?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn modal-btn-cancel" id="abortCancelBookingBtn">Keep Booking</button>
+        <button type="button" class="btn btn-primary modal-btn-confirm" id="confirmCancelBookingBtn">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <script src="/js/my-bookings.js"></script>
 </body>

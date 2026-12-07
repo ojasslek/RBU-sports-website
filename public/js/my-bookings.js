@@ -78,10 +78,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // --------------------------------------------------
-  // 2. Setup Logout Handlers
+  // 2. Setup In-App Logout Modal Handlers
   // --------------------------------------------------
-  async function handleLogout(e) {
-    e.preventDefault();
+  const logoutModal = document.getElementById('logoutModal');
+  const logoutModalBackdrop = document.getElementById('logoutModalBackdrop');
+  const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+  const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+  const logoutBtnBottom = document.getElementById('logoutBtnBottom');
+  const myBookingsNavBtn = document.querySelector('.bottom-nav a[href="/my-bookings.html"]');
+
+  function openLogoutModal(e) {
+    if (e) e.preventDefault();
+    if (logoutModal) logoutModal.classList.add('active');
+    if (logoutBtnBottom) {
+      if (myBookingsNavBtn) myBookingsNavBtn.classList.remove('active');
+      logoutBtnBottom.classList.add('active');
+    }
+  }
+
+  function closeLogoutModal() {
+    if (logoutModal) logoutModal.classList.remove('active');
+    if (logoutBtnBottom) {
+      logoutBtnBottom.classList.remove('active');
+      if (myBookingsNavBtn) myBookingsNavBtn.classList.add('active');
+    }
+  }
+
+  async function executeLogout() {
+    if (confirmLogoutBtn) {
+      confirmLogoutBtn.disabled = true;
+      confirmLogoutBtn.textContent = 'Logging out...';
+    }
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
     } finally {
@@ -89,8 +116,88 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  document.getElementById('logoutBtnTop')?.addEventListener('click', handleLogout);
-  document.getElementById('logoutBtnBottom')?.addEventListener('click', handleLogout);
+  document.getElementById('logoutBtnTop')?.addEventListener('click', openLogoutModal);
+  document.getElementById('logoutBtnBottom')?.addEventListener('click', openLogoutModal);
+  cancelLogoutBtn?.addEventListener('click', closeLogoutModal);
+  logoutModalBackdrop?.addEventListener('click', closeLogoutModal);
+  confirmLogoutBtn?.addEventListener('click', executeLogout);
+
+  // --------------------------------------------------
+  // In-App Cancel Booking Modal Handlers
+  // --------------------------------------------------
+  const cancelBookingModal = document.getElementById('cancelBookingModal');
+  const cancelBookingBackdrop = document.getElementById('cancelBookingBackdrop');
+  const cancelBookingModalDesc = document.getElementById('cancelBookingModalDesc');
+  const abortCancelBookingBtn = document.getElementById('abortCancelBookingBtn');
+  const confirmCancelBookingBtn = document.getElementById('confirmCancelBookingBtn');
+  let pendingCancelBookingId = null;
+  let pendingCancelBtnRef = null;
+
+  function openCancelModal(booking, triggerBtn) {
+    pendingCancelBookingId = booking.id;
+    pendingCancelBtnRef = triggerBtn;
+    if (cancelBookingModalDesc) {
+      cancelBookingModalDesc.textContent = `Are you sure you want to cancel your reservation for ${booking.facility_name} on ${formatDate(booking.booking_date)} (${formatTime(booking.start_time)})?`;
+    }
+    if (cancelBookingModal) cancelBookingModal.classList.add('active');
+  }
+
+  function closeCancelModal() {
+    pendingCancelBookingId = null;
+    pendingCancelBtnRef = null;
+    if (cancelBookingModal) cancelBookingModal.classList.remove('active');
+  }
+
+  abortCancelBookingBtn?.addEventListener('click', closeCancelModal);
+  cancelBookingBackdrop?.addEventListener('click', closeCancelModal);
+
+  confirmCancelBookingBtn?.addEventListener('click', async () => {
+    if (!pendingCancelBookingId) return;
+
+    confirmCancelBookingBtn.disabled = true;
+    confirmCancelBookingBtn.textContent = 'Cancelling...';
+    if (pendingCancelBtnRef) {
+      pendingCancelBtnRef.disabled = true;
+      pendingCancelBtnRef.textContent = 'Cancelling...';
+    }
+
+    try {
+      const cancelRes = await fetch('/api/bookings/cancel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ booking_id: pendingCancelBookingId }),
+      });
+
+      const data = await cancelRes.json();
+
+      if (!cancelRes.ok) {
+        showAlert(data.error || 'Failed to cancel booking.');
+        return;
+      }
+
+      closeCancelModal();
+      showAlert('Booking cancelled. The slot has been released for other students.', 'success');
+      loadBookings();
+    } catch (err) {
+      showAlert('Network error cancelling booking. Please try again.');
+    } finally {
+      if (confirmCancelBookingBtn) {
+        confirmCancelBookingBtn.disabled = false;
+        confirmCancelBookingBtn.textContent = 'Yes, Cancel';
+      }
+      if (pendingCancelBtnRef) {
+        pendingCancelBtnRef.disabled = false;
+        pendingCancelBtnRef.textContent = 'Cancel Booking';
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (logoutModal && logoutModal.classList.contains('active')) closeLogoutModal();
+      if (cancelBookingModal && cancelBookingModal.classList.contains('active')) closeCancelModal();
+    }
+  });
 
   // --------------------------------------------------
   // 3. Tab Switching
@@ -215,35 +322,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         cancelBtn.className = 'btn btn-danger btn-small';
         cancelBtn.textContent = 'Cancel Booking';
 
-        cancelBtn.addEventListener('click', async () => {
-          const confirmed = window.confirm(`Are you sure you want to cancel your reservation for ${b.facility_name} on ${b.booking_date}?`);
-          if (!confirmed) return;
-
-          cancelBtn.disabled = true;
-          cancelBtn.textContent = 'Cancelling...';
-
-          try {
-            const cancelRes = await fetch('/api/bookings/cancel', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ booking_id: b.id }),
-            });
-
-            const data = await cancelRes.json();
-
-            if (!cancelRes.ok) {
-              showAlert(data.error || 'Failed to cancel booking.');
-              return;
-            }
-
-            showAlert('Booking cancelled. The slot has been released for other students.', 'success');
-            loadBookings();
-          } catch (err) {
-            showAlert('Network error cancelling booking. Please try again.');
-          } finally {
-            cancelBtn.disabled = false;
-            cancelBtn.textContent = 'Cancel Booking';
-          }
+        cancelBtn.addEventListener('click', () => {
+          openCancelModal(b, cancelBtn);
         });
 
         actions.appendChild(cancelBtn);
